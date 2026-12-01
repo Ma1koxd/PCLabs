@@ -5,8 +5,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.LockSupport;
 
 /**
- * Поток берёт разрешение через acquire(),
- * а когда закончит работу, возвращает его через release().
+ * Поток берёт разрешение через acquire(), а когда закончит работу,
+ * возвращает его через release().
  * Если все разрешения заняты, придётся подождать.
  */
 public final class SemaphoreHW {
@@ -14,7 +14,8 @@ public final class SemaphoreHW {
     // Сколько разрешений сейчас свободно.
     private final AtomicInteger permits;
 
-    // Здесь ждут потоки, которым не хватило разрешений. Так release() знает, кого разбудить.
+    // Здесь ждут потоки, которым не хватило разрешений.
+    // Так release() знает, кого разбудить.
     // Даже если поток встал в очередь первым, другой может его опередить.
     private final ConcurrentLinkedQueue<Thread> waiters = new ConcurrentLinkedQueue<>();
 
@@ -74,8 +75,8 @@ public final class SemaphoreHW {
             int current = permits.get();
             if (current < n) return false;
 
-            // Поток вычитает n, только если в счётчике всё ещё то число,
-            // которое он прочитал.
+            // Поток вычитает n, только если в счётчике всё ещё то
+            // число, которое он прочитал.
             // Если там уже другое число, пробует снова.
             if (permits.compareAndSet(current, current - n)) {
                 return true;
